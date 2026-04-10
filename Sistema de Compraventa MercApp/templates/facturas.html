@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='2estilo.css') }}">
+</head>
+
+<h2>Facturas</h2>
+<form method="post">
+    <select name="cliente_id">
+        {% for c in clientes %}
+        <option value="{{ c[0] }}">{{ c[1] }}</option>
+        {% endfor %}
+    </select>
+    <select name="producto_id">  <!-- Cambiado de "product_id" a "producto_id" -->
+        {% for p in productos %}
+        <option value="{{ p[0] }}">{{ p[1] }}</option>
+        {% endfor %}
+    </select>
+    <input type="date" name="fecha" required>
+    <button type="submit">Crear Factura</button>
+</form>
+<table border="1">
+    <tr><th>ID</th><th>Cliente</th><th>Producto</th><th>Vencimiento</th><th>Fecha</th><th>Monto</th><th>Acciones</th></tr>
+    {% for f in facturas %}
+    <tr>
+        <td>{{ f[0] }}</td>
+        <td>{{ f[1] }}</td>
+        <td>{{ f[2] }}</td>
+        <td>{{ f[3] }}</td>
+        <td>{{ f[4] }}</td>
+        <td>{{ f[5] }}</td>
+        <td>
+            <a href="/eliminar_factura/{{ f[0] }}" onclick="return confirm('¿Seguro que deseas eliminar?');">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/">Volver al inicio</a>

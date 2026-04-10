@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='2estilo.css') }}">
+</head>
+
+<h2>Editar Cliente</h2>
+<form method="post">
+    <input type="hidden" name="edit_id" value="{{ cliente[0] }}">
+    <input type="text" name="edit_nombre" value="{{ cliente[1] }}" required>
+    <input type="text" name="edit_cedula" value="{{ cliente[2] }}">
+    <input type="text" name="edit_telefono" value="{{ cliente[3] }}">
+    <button type="submit">Guardar Cambios</button>
+</form>
+<a href="/clientes">Volver</a>

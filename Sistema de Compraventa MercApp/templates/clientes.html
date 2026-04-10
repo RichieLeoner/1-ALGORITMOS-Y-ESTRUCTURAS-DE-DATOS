@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='2estilo.css') }}">
+</head>
+
+<h2>Clientes</h2>
+<form method="post">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="text" name="cedula" placeholder="Cédula">
+    <input type="text" name="telefono" placeholder="Teléfono">
+    <button type="submit">Agregar Cliente</button>
+</form>
+<table border="1">
+    <tr><th>ID</th><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th>Acciones</th></tr>
+    {% for c in clientes %}
+    <tr>
+        <td>{{ c[0] }}</td>
+        <td>{{ c[1] }}</td>
+        <td>{{ c[2] }}</td>
+        <td>{{ c[3] }}</td>
+        <td>
+            <a href="/eliminar_cliente/{{ c[0] }}" onclick="return confirm('¿Seguro que deseas eliminar?');">Eliminar</a>
+            <a href="/editar_cliente/{{ c[0] }}">Editar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/">Volver al inicio</a>
